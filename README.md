@@ -1,3 +1,4 @@
+
 # Developer Insights 2019
 
 Interactive dashboard for Stack Overflow Developer Survey 2019.
@@ -59,6 +60,13 @@ pip install -r requirements.txt
 
 ## Dataset Setup
 
+Download the Stack Overflow Developer Survey 2019 dataset.
+
+Place the file `survey_results_public.csv` inside the `data/` directory.
+
+The large public dataset is excluded from Git using `.gitignore`.
+
+The schema file is included in the repository.
 1. Download the Stack Overflow Developer Survey 2019 dataset
    (official Stack Overflow survey page or Kaggle).
 2. Place `survey_results_public.csv` inside the `data/` directory.
