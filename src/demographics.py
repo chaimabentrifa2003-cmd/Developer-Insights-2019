@@ -34,3 +34,7 @@ def age_statistics(df: pd.DataFrame) -> dict:
         "average_age": round(ages.mean(), 2),
         "median_age": round(ages.median(), 2)
     }
+
+def gender_percentage(df: pd.DataFrame) -> pd.Series:
+    """Calculate the percentage of developers by gender."""
+    return df["Gender"].dropna().value_counts(normalize=True).mul(100).round(2)
