@@ -30,3 +30,15 @@ def test_work_challenges_analysis():
     df = pd.DataFrame({"WorkChallenge": ["Meetings;Distractions", "Meetings"]})
     result = work_challenges_analysis(df)
     assert result.loc["Meetings"] == 2
+
+
+def test_satisfaction_percentages_exclude_missing():
+    df = pd.DataFrame({"JobSat": ["Satisfied", "Dissatisfied", None]})
+    result = satisfaction_analysis(df, "JobSat")
+    assert round(result["percentage"].sum(), 2) == 100.00
+
+
+def test_work_hours_excludes_outliers():
+    df = pd.DataFrame({"WorkWeekHrs": [40, 50, 4850, 35]})
+    result = work_hours_analysis(df)
+    assert result["count"] == 3
