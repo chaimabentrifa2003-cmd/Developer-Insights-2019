@@ -23,3 +23,14 @@ def demographics_summary(df: pd.DataFrame) -> dict:
         "median_age": round(ages.median(), 2),
         "gender_categories": df["Gender"].nunique()
     }
+
+def age_statistics(df: pd.DataFrame) -> dict:
+    """Calculate statistical indicators about developers' age."""
+    ages = pd.to_numeric(df["Age"], errors="coerce").dropna()
+
+    return {
+        "minimum_age": ages.min(),
+        "maximum_age": ages.max(),
+        "average_age": round(ages.mean(), 2),
+        "median_age": round(ages.median(), 2)
+    }
