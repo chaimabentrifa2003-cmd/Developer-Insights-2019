@@ -4,7 +4,7 @@ import pandas as pd
 def satisfaction_analysis(df, column):
     if column not in df.columns:
         raise ValueError(f"Column not found: {column}")
-    counts = df[column].value_counts(dropna=False)
+    counts = df[column].dropna().value_counts()
     return pd.DataFrame({"count": counts, "percentage": (counts / counts.sum() * 100).round(2)})
 
 
