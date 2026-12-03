@@ -16,3 +16,10 @@ def calculate_employment_percentages(df: pd.DataFrame) -> pd.DataFrame:
     total = result["developer_count"].sum()
     result["percentage"] = (result["developer_count"] / total * 100).round(2)
     return result
+
+
+def get_top_employment_statuses(df: pd.DataFrame, top: int = 5) -> pd.DataFrame:
+    """Return the most common employment statuses."""
+    if top < 1:
+        raise ValueError("top must be at least 1")
+    return analyze_employment_status(df).head(top)
