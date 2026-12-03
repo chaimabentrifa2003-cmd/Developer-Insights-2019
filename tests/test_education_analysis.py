@@ -14,3 +14,11 @@ def test_calculate_major_percentages():
     result = calculate_major_percentages(df)
     assert result["percentage"].sum() == 100.0
     assert result.loc[result["undergrad_major"] == "Computer science", "percentage"].iloc[0] == 66.67
+
+
+def test_get_top_undergrad_majors():
+    from src.education_analysis import get_top_undergrad_majors
+    df = pd.DataFrame({"UndergradMajor": ["Computer science", "Mathematics", "Computer science", "Web development"]})
+    result = get_top_undergrad_majors(df, top=2)
+    assert len(result) == 2
+    assert result.iloc[0]["undergrad_major"] == "Computer science"

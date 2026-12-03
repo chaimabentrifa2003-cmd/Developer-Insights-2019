@@ -16,3 +16,10 @@ def calculate_major_percentages(df: pd.DataFrame) -> pd.DataFrame:
     total = result["developer_count"].sum()
     result["percentage"] = (result["developer_count"] / total * 100).round(2)
     return result
+
+
+def get_top_undergrad_majors(df: pd.DataFrame, top: int = 10) -> pd.DataFrame:
+    """Return the most common undergraduate majors."""
+    if top < 1:
+        raise ValueError("top must be at least 1")
+    return analyze_undergrad_major(df).head(top)
