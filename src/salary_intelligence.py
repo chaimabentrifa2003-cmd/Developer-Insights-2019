@@ -38,3 +38,17 @@ def salary_by_country(df: pd.DataFrame, top: int = 10, min_responses: int = 50) 
     result = data.dropna(subset=["Country"]).groupby("Country")["ConvertedComp"].agg(["count", "median", "mean"])
     result = result[result["count"] >= min_responses].sort_values("median", ascending=False).head(top).reset_index()
     return result
+
+
+def salary_by_developer_type(df: pd.DataFrame, top: int = 10, min_responses: int = 50) -> pd.DataFrame:
+    data = prepare_salary_data(df)
+    if "DevType" not in data.columns:
+        raise ValueError("The dataset must contain a DevType column.")
+    roles = data.dropna(subset=["DevType"])[["DevType", "ConvertedComp"]].copy()
+    roles["DevType"] = roles["DevType"].astype(str).str.split(";")
+    roles = roles.explode("DevType")
+    roles["DevType"] = roles["DevType"].str.strip()
+    roles = roles[roles["DevType"] != ""]
+    result = roles.groupby("DevType")["ConvertedComp"].agg(["count", "median", "mean"])
+    result = result[result["count"] >= min_responses].sort_values("median", ascending=False).head(top).reset_index()
+    return result

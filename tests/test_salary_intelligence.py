@@ -1,7 +1,7 @@
 import pandas as pd
 import pytest
 
-from src.salary_intelligence import prepare_salary_data, salary_statistics, salary_by_country
+from src.salary_intelligence import prepare_salary_data, salary_statistics, salary_by_country, salary_by_developer_type
 
 
 def test_prepare_salary_data_removes_invalid_salaries():
@@ -46,3 +46,16 @@ def test_salary_by_country_requires_country_column():
     df = pd.DataFrame({"ConvertedComp": [100, 200]})
     with pytest.raises(ValueError):
         salary_by_country(df)
+
+
+def test_salary_by_developer_type_splits_roles_and_sorts():
+    df = pd.DataFrame({"DevType": ["Developer, back-end;Developer, front-end", "Developer, back-end", "Developer, front-end", "Designer"], "ConvertedComp": [100, 200, 300, 1000]})
+    result = salary_by_developer_type(df, top=10, min_responses=2)
+    assert result["DevType"].tolist() == ["Developer, front-end", "Developer, back-end"]
+    assert result["count"].tolist() == [2, 2]
+
+
+def test_salary_by_developer_type_requires_devtype_column():
+    df = pd.DataFrame({"ConvertedComp": [100, 200]})
+    with pytest.raises(ValueError):
+        salary_by_developer_type(df)
