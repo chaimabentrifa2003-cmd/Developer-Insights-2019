@@ -46,3 +46,17 @@ def test_categorical_counts_top_limit():
     result = categorical_counts(df, columns=["b"], top=2)
     assert len(result["b"]) == 2
     assert result["b"].iloc[0] == 2
+
+
+def test_missing_summary_percentage():
+    df = pd.DataFrame({"a": [1, None, 3, None], "b": ["x", "y", "z", "w"]})
+    result = missing_summary(df)
+    assert result.loc["a", "missing_pct"] == 50.0
+    assert result.loc["b", "missing_pct"] == 0.0
+
+
+def test_missing_summary_top_limit():
+    df = pd.DataFrame({"a": [None, 1], "b": [None, None], "c": [1, 2]})
+    result = missing_summary(df, top=2)
+    assert len(result) == 2
+    assert result.iloc[0]["missing"] == 2
