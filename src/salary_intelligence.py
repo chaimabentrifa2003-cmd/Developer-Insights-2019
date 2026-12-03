@@ -29,3 +29,12 @@ def salary_statistics(df: pd.DataFrame) -> dict:
         "min": float(salaries.min()),
         "max": float(salaries.max()),
     }
+
+
+def salary_by_country(df: pd.DataFrame, top: int = 10, min_responses: int = 50) -> pd.DataFrame:
+    data = prepare_salary_data(df)
+    if "Country" not in data.columns:
+        raise ValueError("The dataset must contain a Country column.")
+    result = data.dropna(subset=["Country"]).groupby("Country")["ConvertedComp"].agg(["count", "median", "mean"])
+    result = result[result["count"] >= min_responses].sort_values("median", ascending=False).head(top).reset_index()
+    return result

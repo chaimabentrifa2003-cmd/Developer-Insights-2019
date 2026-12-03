@@ -1,7 +1,7 @@
 import pandas as pd
 import pytest
 
-from src.salary_intelligence import prepare_salary_data, salary_statistics
+from src.salary_intelligence import prepare_salary_data, salary_statistics, salary_by_country
 
 
 def test_prepare_salary_data_removes_invalid_salaries():
@@ -34,3 +34,15 @@ def test_prepare_salary_data_requires_salary_column():
 
     with pytest.raises(ValueError):
         prepare_salary_data(df)
+
+def test_salary_by_country_filters_small_samples_and_sorts():
+    df = pd.DataFrame({"Country": ["A", "A", "A", "B", "B", "C", "C", "C"], "ConvertedComp": [10, 20, 30, 1000, 2000, 40, 50, 60]})
+    result = salary_by_country(df, top=10, min_responses=3)
+    assert result["Country"].tolist() == ["C", "A"]
+    assert result["count"].tolist() == [3, 3]
+
+
+def test_salary_by_country_requires_country_column():
+    df = pd.DataFrame({"ConvertedComp": [100, 200]})
+    with pytest.raises(ValueError):
+        salary_by_country(df)
