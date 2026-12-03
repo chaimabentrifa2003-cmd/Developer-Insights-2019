@@ -60,3 +60,11 @@ def test_missing_summary_top_limit():
     result = missing_summary(df, top=2)
     assert len(result) == 2
     assert result.iloc[0]["missing"] == 2
+
+
+def test_categorical_counts_handles_missing_and_unknown_columns():
+    df = pd.DataFrame({"b": ["Python", None, "Python"]})
+    result = categorical_counts(df, columns=["b", "unknown"])
+    assert list(result.keys()) == ["b"]
+    assert result["b"].loc["Python"] == 2
+    assert result["b"].loc[pd.isna(result["b"].index)].iloc[0] == 1
