@@ -52,3 +52,15 @@ def salary_by_developer_type(df: pd.DataFrame, top: int = 10, min_responses: int
     result = roles.groupby("DevType")["ConvertedComp"].agg(["count", "median", "mean"])
     result = result[result["count"] >= min_responses].sort_values("median", ascending=False).head(top).reset_index()
     return result
+
+
+def salary_by_experience(df: pd.DataFrame, min_responses: int = 50) -> pd.DataFrame:
+    data = prepare_salary_data(df)
+    if "YearsCode" not in data.columns:
+        raise ValueError("The dataset must contain a YearsCode column.")
+    data["YearsCode"] = data["YearsCode"].replace({"Less than 1 year": 0.5, "More than 50 years": 51})
+    data["YearsCode"] = pd.to_numeric(data["YearsCode"], errors="coerce")
+    data = data.dropna(subset=["YearsCode"])
+    result = data.groupby("YearsCode")["ConvertedComp"].agg(["count", "median", "mean"])
+    result = result[result["count"] >= min_responses].sort_index().reset_index()
+    return result

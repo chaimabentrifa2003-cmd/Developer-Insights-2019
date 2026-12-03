@@ -1,7 +1,7 @@
 import pandas as pd
 import pytest
 
-from src.salary_intelligence import prepare_salary_data, salary_statistics, salary_by_country, salary_by_developer_type
+from src.salary_intelligence import prepare_salary_data, salary_statistics, salary_by_country, salary_by_developer_type, salary_by_experience
 
 
 def test_prepare_salary_data_removes_invalid_salaries():
@@ -59,3 +59,17 @@ def test_salary_by_developer_type_requires_devtype_column():
     df = pd.DataFrame({"ConvertedComp": [100, 200]})
     with pytest.raises(ValueError):
         salary_by_developer_type(df)
+
+
+def test_salary_by_experience_converts_special_values_and_sorts():
+    df = pd.DataFrame({"YearsCode": ["Less than 1 year", "1", "2", "More than 50 years", "2"], "ConvertedComp": [100, 200, 300, 500, 400]})
+    result = salary_by_experience(df, min_responses=1)
+    assert result["YearsCode"].tolist() == [0.5, 1.0, 2.0, 51.0]
+    assert result["count"].tolist() == [1, 1, 2, 1]
+    assert result.loc[result["YearsCode"] == 2.0, "median"].iloc[0] == 350
+
+
+def test_salary_by_experience_requires_yearscode_column():
+    df = pd.DataFrame({"ConvertedComp": [100, 200]})
+    with pytest.raises(ValueError):
+        salary_by_experience(df)
